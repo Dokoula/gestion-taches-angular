@@ -1,0 +1,56 @@
+<nav class="bg-indigo-600 shadow-xl fixed w-full z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative flex items-center justify-between h-16">
+      <!-- Mobile menu button-->
+      <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
+        <button type="button" (click)="toggleMenu()"
+          class="inline-flex items-center justify-center p-2 rounded-md text-indigo-100 hover:text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+          <span class="sr-only">Ouvrir le menu</span>
+          <svg class="h-6 w-6 block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Brand & Links -->
+      <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
+        <div class="flex-shrink-0 flex items-center">
+          <span class="text-white font-bold text-xl tracking-tight">ESMT Tâches</span>
+        </div>
+        <div class="hidden sm:block sm:ml-6">
+          <div class="flex space-x-4">
+            <a routerLink="/dashboard" routerLinkActive="bg-indigo-700 text-white" [routerLinkActiveOptions]="{exact: true}"
+              class="text-indigo-100 hover:bg-indigo-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">
+              Tableau de bord
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side profile & logout -->
+      <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+        <div class="flex items-center space-x-3">
+          <div class="hidden sm:flex flex-col text-right">
+            <span class="text-white text-sm font-medium">{{ authService.currentUser()?.username }}</span>
+            <span class="text-indigo-200 text-xs">{{ authService.currentUser()?.profile?.type_utilisateur }}</span>
+          </div>
+          
+          <button (click)="logout()"
+            class="ml-3 bg-indigo-700 hover:bg-indigo-800 text-white px-3 py-2 rounded-md text-sm font-medium transition shadow-sm border border-indigo-500">
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="sm:hidden" *ngIf="isMenuOpen">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      <a routerLink="/dashboard" (click)="toggleMenu()"
+        class="text-indigo-100 hover:bg-indigo-500 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
+        Tableau de bord
+      </a>
+    </div>
+  </div>
+</nav>

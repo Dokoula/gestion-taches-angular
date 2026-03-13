@@ -1,0 +1,77 @@
+<div class="fixed z-50 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" (click)="close.emit()"></div>
+    <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+    <div class="inline-block align-bottom bg-white rounded-xl px-4 pt-5 pb-4 text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6 text-gray-800">
+      
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">{{ task ? 'Modifier la tâche' : 'Nouvelle Tâche' }}</h3>
+        <button type="button" (click)="close.emit()" class="text-gray-400 hover:text-gray-500">
+          <span class="sr-only">Fermer</span>
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div *ngIf="error" class="mb-4 bg-red-50 border-l-4 border-red-400 p-4 rounded text-sm text-red-700">
+        {{ error }}
+      </div>
+
+      <form (ngSubmit)="submit()">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Titre *</label>
+            <input type="text" required [(ngModel)]="formData.titre" name="titre"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Description</label>
+            <textarea [(ngModel)]="formData.description" name="description" rows="3"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Date limite *</label>
+              <input type="date" required [(ngModel)]="formData.date_limite" name="date_limite"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Statut</label>
+              <select [(ngModel)]="formData.statut" name="statut" [disabled]="!task"
+                class="mt-1 block w-full bg-white border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                <option value="a_faire">À faire</option>
+                <option value="en_cours">En cours</option>
+                <option value="terminee">Terminée</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Assigner à</label>
+            <select [(ngModel)]="formData.assigne_a" name="assigne_a"
+              class="mt-1 block w-full bg-white border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+              <option [ngValue]="null">Non assigné</option>
+              <option *ngFor="let u of users" [ngValue]="u.id">{{ u.username }} ({{ u.profile.type_utilisateur }})</option>
+            </select>
+            <p *ngIf="auth.currentUser()?.profile?.type_utilisateur === 'etudiant'" class="mt-1 flex text-xs text-amber-600">
+              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+              Impossible d'assigner les professeurs.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-end space-x-3">
+          <button type="button" (click)="close.emit()"
+            class="bg-white border text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg font-medium shadow-sm transition">
+            Annuler
+          </button>
+          <button type="submit" [disabled]="!formData.titre || !formData.date_limite || loading"
+            class="bg-indigo-600 border border-transparent text-white hover:bg-indigo-700 px-4 py-2 rounded-lg font-medium shadow-sm transition disabled:opacity-50">
+            {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
